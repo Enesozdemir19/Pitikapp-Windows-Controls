@@ -1,0 +1,10 @@
+build/
+.vs/
+.idea/
+CMakeUserPresets.json
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+Thumbs.db
+.DS_Store

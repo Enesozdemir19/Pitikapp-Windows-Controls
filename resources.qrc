@@ -1,0 +1,22 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="com.pitikapp.plugins.windowscontrols/PluginIcon.png">resources/PluginIcon.png</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/ModuleIcon.png">resources/ModuleIcon.png</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/Data.qml">resources/Data.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/Parameters.qml">resources/Parameters.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/WirelessBatteryData.qml">resources/WirelessBatteryData.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/WirelessBatteryParameters.qml">resources/WirelessBatteryParameters.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/NowPlayingData.qml">resources/NowPlayingData.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/NowPlayingParameters.qml">resources/NowPlayingParameters.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/previous.svg">resources/previous.svg</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/play.svg">resources/play.svg</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/pause.svg">resources/pause.svg</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/next.svg">resources/next.svg</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/ClockData.qml">resources/ClockData.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/ClockParameters.qml">resources/ClockParameters.qml</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/CormorantGaramond.ttf">resources/fonts/CormorantGaramond.ttf</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/UnifrakturCook-Bold.ttf">resources/fonts/UnifrakturCook-Bold.ttf</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/Monoton-Regular.ttf">resources/fonts/Monoton-Regular.ttf</file>
+        <file alias="com.pitikapp.plugins.windowscontrols/Caveat.ttf">resources/fonts/Caveat.ttf</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,55 @@
+# Pitikapp Windows Controls
+
+A Windows plugin for Pitikapp 1.5.x with five configurable widgets:
+
+- **Volume** controls the default Windows audio output level.
+- **Brightness** displays supported monitors by name and controls them independently. Internal displays use Windows monitor brightness support; external monitors use DDC/CI through Twinkle Tray.
+- **Wireless Battery** displays battery and connection details reported by the BatteryHub command line tool.
+- **Now Playing** shows the active Windows media session, track metadata, album artwork, and playback controls.
+- **Clock** offers eight layouts, 12/24-hour formatting, seconds, an optional date, custom colors, and several bundled typefaces.
+
+The interface and documentation are in English. The plugin is intended to work across supported Windows PCs, monitors, and audio devices; it is **Windows-only**, not a cross-platform plugin. Hardware support depends on Windows, the connected device, and the relevant helper application:
+
+- Monitor brightness requires a compatible internal display or DDC/CI monitor. Install Twinkle Tray and enable DDC/CI on external monitors when required.
+- Wireless Battery requires the BatteryHub command line tool supplied with the Wireless Battery application. The plugin looks for `BatteryHub.exe` under `%LOCALAPPDATA%\Programs\BatteryHub` and on `PATH`.
+- Playback controls depend on the media application exposing a Windows media session.
+
+## Build requirements
+
+- Windows 10 or later, x64
+- Pitikapp 1.5.x and its matching plugin ABI
+- Qt 6.7.3 MSVC x64 kit compatible with the Pitikapp installation
+- Visual Studio 2022 C++ build tools
+- CMake 3.20 or later
+
+Set `PITIKAPP_QT_DIR` to the Qt kit directory, or pass `-QtDir` directly. CMake must be on `PATH` or supplied through `-CMakeExe`.
+
+```powershell
+.\build.ps1 -QtDir "C:\Path\To\Qt\6.7.3\msvc_x64"
+```
+
+If CMake is not on `PATH`:
+
+```powershell
+.\build.ps1 `
+  -QtDir "C:\Path\To\Qt\6.7.3\msvc_x64" `
+  -CMakeExe "C:\Path\To\cmake.exe"
+```
+
+The output plugin is `build\pitikapp_windows_controls\plugin.dll`.
+
+## Install
+
+Close Pitikapp, then run:
+
+```powershell
+.\install.ps1
+```
+
+The installer copies the plugin to `%LOCALAPPDATA%\Pitikapp Remote Dashboard\plugins\windows_controls`. Restart Pitikapp to load it, then add widgets from the module picker.
+
+## Third-party components
+
+The Pitikapp Plugin Library files in `vendor/PitikappPluginLibrary` are distributed under the MIT License; see that directory's `LICENSE` file. Bundled typefaces and their respective SIL Open Font License notices are in `resources/fonts`.
+
+Project code is licensed under the MIT License in `LICENSE`. Third-party components retain their own licenses and notices.
