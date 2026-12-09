@@ -15,11 +15,15 @@ The interface and documentation are in English. The plugin is intended to work a
 No build tools are needed.
 
 1. Download `Pitikapp-Windows-Controls-v1.0.0.zip` from the [latest release](https://github.com/Enesozdemir19/Pitikapp-Windows-Controls/releases/latest).
-2. Right-click the zip and choose **Extract All**. Do not run the installer from inside the zip.
+2. Right-click the zip and choose **Extract All**.
 3. Close Pitikapp.
 4. Open the extracted folder and double-click `install.bat`.
 5. When the window says the plugin was installed, press Enter to close it.
 6. Start Pitikapp and add the widgets from the module picker.
+
+> [!WARNING]
+> ### Extract the zip first!
+> Do not run `install.bat` from inside the zip. Right-click the zip, choose **Extract All**, then run it from the extracted folder.
 
 The installer copies `plugin.dll` to `%LOCALAPPDATA%\Pitikapp Remote Dashboard\plugins\windows_controls`.
 
@@ -45,7 +49,13 @@ winget install DORON177.BatteryHub
 
 ## Building from source
 
-Most users do not need this section. It is only for developers who want to build the plugin themselves.
+> [!IMPORTANT]
+> ### ⚠️ Most users do NOT need this section.
+> ### It is only for developers who want to build the plugin themselves.
+> ### To install the plugin, use the [Installation](#installation) section above.
+
+<details>
+<summary>For developers only (click to expand)</summary>
 
 Build requirements:
 
@@ -72,6 +82,8 @@ If CMake is not on `PATH`:
 The output plugin is `build\pitikapp_windows_controls\plugin.dll`.
 
 To install the built plugin, close Pitikapp and double-click `install.bat` (or run `.\install.ps1`), then restart Pitikapp.
+
+</details>
 
 ## Third-party components
 
