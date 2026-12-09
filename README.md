@@ -8,13 +8,31 @@ A Windows plugin for Pitikapp 1.5.x with five configurable widgets:
 - **Now Playing** shows the active Windows media session, track metadata, album artwork, and playback controls.
 - **Clock** offers eight layouts, 12/24-hour formatting, seconds, an optional date, custom colors, and several bundled typefaces.
 
-The interface and documentation are in English. The plugin is intended to work across supported Windows PCs, monitors, and audio devices; it is **Windows-only**, not a cross-platform plugin. Hardware support depends on Windows, the connected device, and the relevant helper application:
+The interface and documentation are in English. The plugin is intended to work across supported Windows PCs, monitors, and audio devices; it is **Windows-only**, not a cross-platform plugin.
 
-- Monitor brightness requires a compatible internal display or DDC/CI monitor. Install Twinkle Tray and enable DDC/CI on external monitors when required.
-- Wireless Battery requires [Battery Hub](https://github.com/battery-hub/battery-hub) to be installed, since the widget reads its data from the BatteryHub command line tool. The plugin looks for `BatteryHub.exe` under `%LOCALAPPDATA%\Programs\BatteryHub` and on `PATH`.
-- Playback controls depend on the media application exposing a Windows media session.
+## Installation
 
-## Wireless Battery setup
+No build tools are needed.
+
+1. Download `Pitikapp-Windows-Controls-v1.0.0.zip` from the [latest release](https://github.com/Enesozdemir19/Pitikapp-Windows-Controls/releases/latest).
+2. Right-click the zip and choose **Extract All**. Do not run the installer from inside the zip.
+3. Close Pitikapp.
+4. Open the extracted folder and double-click `install.bat`.
+5. When the window says the plugin was installed, press Enter to close it.
+6. Start Pitikapp and add the widgets from the module picker.
+
+The installer copies `plugin.dll` to `%LOCALAPPDATA%\Pitikapp Remote Dashboard\plugins\windows_controls`.
+
+## Requirements
+
+Hardware support depends on Windows, the connected device, and the relevant helper application:
+
+- Pitikapp 1.5.x on Windows 10 or later (x64).
+- **Brightness:** requires a compatible internal display or DDC/CI monitor. Install Twinkle Tray and enable DDC/CI on external monitors when required.
+- **Wireless Battery:** requires [Battery Hub](https://github.com/battery-hub/battery-hub) to be installed, since the widget reads its data from the BatteryHub command line tool. The plugin looks for `BatteryHub.exe` under `%LOCALAPPDATA%\Programs\BatteryHub` and on `PATH`.
+- **Now Playing:** playback controls depend on the media application exposing a Windows media session.
+
+### Installing Battery Hub
 
 Install Battery Hub before adding the Wireless Battery widget:
 
@@ -25,7 +43,11 @@ Install Battery Hub before adding the Wireless Battery widget:
 winget install DORON177.BatteryHub
 ```
 
-## Build requirements
+## Building from source
+
+Most users do not need this section. It is only for developers who want to build the plugin themselves.
+
+Build requirements:
 
 - Windows 10 or later, x64
 - Pitikapp 1.5.x and its matching plugin ABI
@@ -49,15 +71,7 @@ If CMake is not on `PATH`:
 
 The output plugin is `build\pitikapp_windows_controls\plugin.dll`.
 
-## Install
-
-Close Pitikapp, then run:
-
-```powershell
-.\install.ps1
-```
-
-The installer copies the plugin to `%LOCALAPPDATA%\Pitikapp Remote Dashboard\plugins\windows_controls`. Restart Pitikapp to load it, then add widgets from the module picker.
+To install the built plugin, close Pitikapp and double-click `install.bat` (or run `.\install.ps1`), then restart Pitikapp.
 
 ## Third-party components
 
