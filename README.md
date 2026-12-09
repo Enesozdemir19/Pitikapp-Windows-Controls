@@ -4,15 +4,26 @@ A Windows plugin for Pitikapp 1.5.x with five configurable widgets:
 
 - **Volume** controls the default Windows audio output level.
 - **Brightness** displays supported monitors by name and controls them independently. Internal displays use Windows monitor brightness support; external monitors use DDC/CI through Twinkle Tray.
-- **Wireless Battery** displays battery and connection details reported by the BatteryHub command line tool.
+- **Wireless Battery** displays battery and connection details reported by the BatteryHub command line tool. Requires [Battery Hub](https://github.com/battery-hub/battery-hub) to be installed.
 - **Now Playing** shows the active Windows media session, track metadata, album artwork, and playback controls.
 - **Clock** offers eight layouts, 12/24-hour formatting, seconds, an optional date, custom colors, and several bundled typefaces.
 
 The interface and documentation are in English. The plugin is intended to work across supported Windows PCs, monitors, and audio devices; it is **Windows-only**, not a cross-platform plugin. Hardware support depends on Windows, the connected device, and the relevant helper application:
 
 - Monitor brightness requires a compatible internal display or DDC/CI monitor. Install Twinkle Tray and enable DDC/CI on external monitors when required.
-- Wireless Battery requires the BatteryHub command line tool supplied with the Wireless Battery application. The plugin looks for `BatteryHub.exe` under `%LOCALAPPDATA%\Programs\BatteryHub` and on `PATH`.
+- Wireless Battery requires [Battery Hub](https://github.com/battery-hub/battery-hub) to be installed, since the widget reads its data from the BatteryHub command line tool. The plugin looks for `BatteryHub.exe` under `%LOCALAPPDATA%\Programs\BatteryHub` and on `PATH`.
 - Playback controls depend on the media application exposing a Windows media session.
+
+## Wireless Battery setup
+
+Install Battery Hub before adding the Wireless Battery widget:
+
+- Download the latest installer from the [Battery Hub releases page](https://github.com/battery-hub/battery-hub/releases/latest), or
+- Install it with Windows Package Manager:
+
+```powershell
+winget install DORON177.BatteryHub
+```
 
 ## Build requirements
 
